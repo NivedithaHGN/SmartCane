@@ -1,0 +1,49 @@
+// Define ultrasonic sensor pins
+#define TRIG_PIN 9
+#define ECHO_PIN 10
+
+// Define buzzer and vibration motor pins
+#define BUZZER_PIN 7
+#define VIBRATION_PIN 8
+
+void setup() {
+  // Set pin modes
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(VIBRATION_PIN, OUTPUT);
+
+  Serial.begin(9600); // Optional for debugging
+}
+
+void loop() {
+  long duration;
+  int distance;
+
+  // Trigger ultrasonic pulse
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  // Read echo time
+  duration = pulseIn(ECHO_PIN, HIGH);
+  distance = duration * 0.034 / 2;
+
+  // Print distance (debugging)
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  // Alert logic for distance ≤ 50 cm
+  if (distance <= 50 && distance > 0) {
+    digitalWrite(BUZZER_PIN, HIGH);
+    digitalWrite(VIBRATION_PIN, HIGH);
+  } else {
+    digitalWrite(BUZZER_PIN, LOW);
+    digitalWrite(VIBRATION_PIN, LOW);
+  }
+
+  delay(100);
+}
